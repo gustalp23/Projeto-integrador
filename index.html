@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Central de Utilidades - Projeto Integrador">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="#inicio">Central de Utilidades</a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="apresentacao">
+      <span class="etiqueta">PROJETO INTEGRADOR</span>
+      <h1>Ferramentas simples para o dia a dia</h1>
+      <p>Escolha uma das opções abaixo para fazer cálculos de compras, investimentos e despesas.</p>
+    </section>
+
+    <section id="ferramentas" class="secao">
+      <h2>Minhas ferramentas</h2>
+      <div class="grade">
+        <article class="cartao">
+          <h3>Calculadora de descontos</h3>
+          <p>Veja o valor economizado e quanto vai pagar no final.</p>
+          <button onclick="executarFerramenta(1)">Calcular desconto</button>
+        </article>
+        <article class="cartao">
+          <h3>Calculadora de parcelas</h3>
+          <p>Calcule o valor de cada parcela de uma compra sem juros.</p>
+          <button onclick="executarFerramenta(2)">Calcular parcelas</button>
+        </article>
+        <article class="cartao">
+          <h3>Simulador de investimentos</h3>
+          <p>Tenha uma estimativa de quanto seu dinheiro pode render.</p>
+          <button onclick="executarFerramenta(3)">Simular investimento</button>
+        </article>
+        <article class="cartao">
+          <h3>Divisor de despesas</h3>
+          <p some="x">Some as despesas e divida o total entre as pessoas.</p>
+          <button onclick="executarFerramenta(4)">Dividir despesas</button>
+        </article>
+      </div>
+      <p class="aviso">Nesta primeira entrega, as informações são digitadas nas janelas do navegador e os resultados aparecem em alertas.</p>
+    </section>
+
+    <section id="sobre" class="sobre">
+      <h2>Sobre o projeto</h2>
+      <p>Este projeto faz parte da disciplina Programação Web I, do curso Técnico em Informática para Internet do IF Sudeste MG - Campus Barbacena. Nesta etapa foram trabalhados os fundamentos de JavaScript.</p>
+    </section>
+  </main>
+  <footer>Projeto Integrador - 2026</footer>
+</body>
+</html>
