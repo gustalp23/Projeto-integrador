@@ -1,53 +1,63 @@
-# Esboço das quatro ferramentas - Entrega 1
+# Esboço das quatro ferramentas - Etapa 1
 
-Os desenhos abaixo mostram como os formulários e resultados poderão ficar nas próximas etapas. Nesta primeira entrega, a interação acontece por prompt() e alert().
+Este esboço representa a organização prevista para os campos de entrada e para a apresentação dos resultados. Nesta etapa, a entrada e a saída reais são feitas com prompt() e alert(); os desenhos documentam a proposta de interface.
 
 ## 1. Calculadora de descontos
 ```
-Preço original (R$): [____________]
-Desconto (%):        [____________]
-[ Calcular desconto ]
-
-Resultado:
-Valor economizado: R$ ...
-Preço final:       R$ ...
++--------------------------------------+
+|       CALCULADORA DE DESCONTOS       |
+| Preço original (R$): [____________]  |
+| Desconto (%):        [____________]  |
+|             [ CALCULAR ]             |
+| Preço original:       R$ 0,00        |
+| Percentual aplicado:  0%             |
+| Valor economizado:    R$ 0,00        |
+| Preço final:          R$ 0,00        |
++--------------------------------------+
 ```
 
 ## 2. Calculadora de parcelas
 ```
-Valor total (R$): [____________]
-Quantidade:       [____________]
-[ Calcular parcelas ]
-
-Resultado:
-Valor de cada parcela: R$ ...
++--------------------------------------+
+|        CALCULADORA DE PARCELAS       |
+| Valor total (R$):    [____________]  |
+| Número de parcelas: [____________]  |
+|             [ CALCULAR ]             |
+| Valor total:          R$ 0,00        |
+| Valor de cada parcela:R$ 0,00        |
++--------------------------------------+
 ```
 
 ## 3. Simulador de investimentos
 ```
-Investimento inicial: [____________]
-Aporte mensal:        [____________]
-Taxa mensal (%):      [____________]
-Período (meses):      [____________]
-[ Simular ]
-
-Resultado:
-Total investido: R$ ...
-Rendimento:      R$ ...
-Saldo final:     R$ ...
++--------------------------------------+
+|       SIMULADOR DE INVESTIMENTOS     |
+| Valor inicial (R$):  [____________]  |
+| Aporte mensal (R$):  [____________]  |
+| Taxa mensal (%):     [____________]  |
+| Período (meses):     [____________]  |
+|              [ SIMULAR ]             |
+| Total investido:     R$ 0,00         |
+| Rendimento:          R$ 0,00         |
+| Saldo final:         R$ 0,00         |
++--------------------------------------+
 ```
 
-## 4. Divisor de despesas
+## 4. Divisor de despesas - Etapa 2
 ```
-Valor da despesa: [____________] [Adicionar]
-Despesas lançadas:
-- Despesa 1: R$ ...
-- Despesa 2: R$ ...
-
-Quantidade de pessoas: [____________]
-[ Dividir despesas ]
-
-Resultado:
-Total: R$ ...
-Valor por pessoa: R$ ...
++--------------------------------------+
+|          DIVISOR DE DESPESAS         |
+| Descrição: [____________________]    |
+| Valor (R$):[____________]            |
+|          [ ADICIONAR DESPESA ]       |
+| Despesas cadastradas:                |
+| - Aluguel                 R$ 0,00    |
+| - Mercado                 R$ 0,00    |
+| Quantidade de pessoas: [________]    |
+|              [ DIVIDIR ]             |
+| Total das despesas:     R$ 0,00      |
+| Valor por pessoa:       R$ 0,00      |
++--------------------------------------+
 ```
+
+Na implementação da Etapa 2, cada despesa é guardada em um array como um objeto com descricao e valor. O usuário informa se deseja continuar cadastrando; ao encerrar, o programa percorre a coleção e apresenta o detalhamento, o total e o valor por participante.
