@@ -3,41 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Central de Utilidades - Projeto Integrador de Programação Web I">
+  <meta name="description" content="Central de Utilidades: descontos, parcelas, investimentos e divisão de despesas.">
+  <meta name="theme-color" content="#172554">
   <title>Central de Utilidades</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topo">
-    <div class="container barra">
-      <a class="marca" href="#inicio">Central de Utilidades</a>
-      <nav aria-label="Navegação principal">
-        <a href="#inicio">Início</a><a href="#ferramentas">Ferramentas</a><a href="#sobre">Sobre</a>
-      </nav>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">CU</span><span>Central de Utilidades<small>Praticidade para o seu dia a dia</small></span></a>
+      <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#ferramentas">Ferramentas</a><a href="#sobre">Sobre</a></nav>
     </div>
   </header>
+
   <main class="container" id="inicio">
-    <section class="apresentacao">
-      <span class="etiqueta">PROJETO INTEGRADOR</span>
-      <h1>Ferramentas simples para o dia a dia</h1>
-      <p>Uma central com ferramentas para calcular descontos, parcelas, investimentos e dividir despesas.</p>
-    </section>
-    <section id="ferramentas" class="secao">
-      <h2>Minhas ferramentas</h2>
-      <div class="grade">
-        <article class="cartao"><h3>Calculadora de descontos</h3><p>Descubra quanto economiza e qual será o preço final de um produto.</p><button type="button" onclick="executarFerramenta(1)">Calcular desconto</button></article>
-        <article class="cartao"><h3>Calculadora de parcelas</h3><p>Calcule o valor de cada parcela de uma compra sem juros.</p><button type="button" onclick="executarFerramenta(2)">Calcular parcelas</button></article>
-        <article class="cartao"><h3>Simulador de investimentos</h3><p>Simule o crescimento de um investimento com aportes mensais.</p><button type="button" onclick="executarFerramenta(3)">Simular investimento</button></article>
-        <article class="cartao"><h3>Divisor de despesas</h3><p>Cadastre despesas, confira o total e descubra quanto cada pessoa deverá pagar.</p><button type="button" onclick="executarFerramenta(4)">Dividir despesas</button></article>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">PROJETO INTEGRADOR · PROGRAMAÇÃO WEB I</span>
+        <h1>Resolva cálculos do dia a dia em um só lugar.</h1>
+        <p>Quatro ferramentas simples para ajudar você a economizar, planejar compras, simular investimentos e organizar despesas compartilhadas.</p>
+        <a class="primary-link" href="#ferramentas">Explorar ferramentas <span aria-hidden="true">→</span></a>
       </div>
-      <p class="aviso">Nesta etapa, os dados são informados pelas janelas do navegador (prompt) e os resultados são exibidos em alertas, conforme a orientação da atividade.</p>
+      <div class="hero-art" aria-hidden="true"><div class="art-circle">％</div><div class="art-card"><span>R$</span><strong>+ organização</strong><small>mais clareza nas suas contas</small></div></div>
     </section>
-    <section id="sobre" class="sobre">
-      <h2>Sobre o projeto</h2>
-      <p>Projeto desenvolvido para a disciplina Programação Web I, do curso Técnico em Informática para Internet do IF Sudeste MG. A aplicação reúne quatro ferramentas cotidianas e utiliza os fundamentos de JavaScript, além de arrays e objetos no cadastro das despesas.</p>
+
+    <section class="section" id="ferramentas">
+      <div class="section-heading"><div><span class="eyebrow">CENTRAL DE CÁLCULOS</span><h2>Escolha uma ferramenta</h2></div><p>Preencha os campos e veja o resultado aparecer na hora.</p></div>
+      <div class="tools-grid">
+        <article class="tool-card accent-blue" id="descontos">
+          <div class="tool-heading"><span class="tool-icon">%</span><div><h3>Calculadora de descontos</h3><p>Descubra quanto você economiza em uma compra.</p></div></div>
+          <form id="form-desconto" novalidate>
+            <label for="preco">Preço original (R$)</label><input id="preco" name="preco" type="number" min="0.01" step="0.01" placeholder="Ex.: 200,00" required>
+            <label for="percentual">Desconto (%)</label><input id="percentual" name="percentual" type="number" min="0" max="100" step="0.01" placeholder="Ex.: 15" required>
+            <button type="submit">Calcular desconto</button>
+          </form>
+          <div class="result" id="resultado-desconto" aria-live="polite"><span class="result-label">Resultado</span><p>Informe os valores para calcular o desconto.</p></div>
+        </article>
+
+        <article class="tool-card accent-green" id="parcelas">
+          <div class="tool-heading"><span class="tool-icon">▤</span><div><h3>Calculadora de parcelas</h3><p>Divida o valor de uma compra sem juros.</p></div></div>
+          <form id="form-parcelas" novalidate>
+            <label for="valor-compra">Valor total da compra (R$)</label><input id="valor-compra" name="total" type="number" min="0.01" step="0.01" placeholder="Ex.: 1.200,00" required>
+            <label for="quantidade-parcelas">Quantidade de parcelas</label><input id="quantidade-parcelas" name="parcelas" type="number" min="1" max="1200" step="1" placeholder="Ex.: 6" required>
+            <button type="submit">Calcular parcelas</button>
+          </form>
+          <div class="result" id="resultado-parcelas" aria-live="polite"><span class="result-label">Resultado</span><p>Informe o valor e a quantidade de parcelas.</p></div>
+        </article>
+
+        <article class="tool-card accent-purple" id="investimentos">
+          <div class="tool-heading"><span class="tool-icon">▥</span><div><h3>Simulador de investimentos</h3><p>Veja a evolução do saldo com aportes mensais.</p></div></div>
+          <form id="form-investimentos" novalidate>
+            <div class="field-row"><div><label for="investimento-inicial">Valor inicial (R$)</label><input id="investimento-inicial" name="inicial" type="number" min="0" step="0.01" placeholder="1.000,00" required></div><div><label for="aporte-mensal">Aporte mensal (R$)</label><input id="aporte-mensal" name="aporte" type="number" min="0" step="0.01" placeholder="200,00" required></div></div>
+            <div class="field-row"><div><label for="taxa-mensal">Taxa mensal (%)</label><input id="taxa-mensal" name="taxa" type="number" min="0" max="100" step="0.01" placeholder="1,00" required></div><div><label for="periodo">Período (meses)</label><input id="periodo" name="meses" type="number" min="1" max="1200" step="1" placeholder="12" required></div></div>
+            <button type="submit">Simular investimento</button>
+          </form>
+          <div class="result" id="resultado-investimentos" aria-live="polite"><span class="result-label">Resultado da simulação</span><p>Preencha os quatro campos para simular.</p></div>
+        </article>
+
+        <article class="tool-card accent-orange" id="despesas">
+          <div class="tool-heading"><span class="tool-icon">♧</span><div><h3>Divisor de despesas</h3><p>Cadastre gastos e divida o total entre as pessoas.</p></div></div>
+          <form id="form-despesa" class="expense-form" novalidate>
+            <div><label for="descricao-despesa">Descrição da despesa</label><input id="descricao-despesa" name="descricao" type="text" maxlength="80" placeholder="Ex.: Mercado" required></div>
+            <div><label for="valor-despesa">Valor (R$)</label><input id="valor-despesa" name="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 120,00" required></div>
+            <button type="submit">Adicionar despesa</button>
+          </form>
+          <div class="expense-list-wrap"><div class="list-heading"><strong>Despesas cadastradas</strong><span id="contador-despesas">0 itens</span></div><ul id="lista-despesas" class="expense-list"><li class="empty-state">Nenhuma despesa adicionada ainda.</li></ul></div>
+          <form id="form-divisao" class="split-form" novalidate>
+            <div><label for="pessoas">Quantidade de pessoas</label><input id="pessoas" name="pessoas" type="number" min="1" max="10000" step="1" value="2" required></div>
+            <button type="submit">Dividir despesas</button>
+          </form>
+          <div class="result" id="resultado-despesas" aria-live="polite"><span class="result-label">Resumo da divisão</span><p>Adicione despesas e informe quantas pessoas participarão.</p></div>
+        </article>
+      </div>
     </section>
+
+    <section class="about" id="sobre"><span class="eyebrow">SOBRE O PROJETO</span><h2>Central de Utilidades</h2><p>Projeto Integrador da disciplina Programação Web I, do curso Técnico em Informática para Internet do IF Sudeste MG – Campus Barbacena, sob orientação do professor Fábio Ferreira. A aplicação utiliza HTML, CSS e JavaScript puro, com formulários, eventos, manipulação do DOM, funções, arrays e objetos.</p></section>
   </main>
-  <footer>Projeto Integrador - Programação Web I - 2026</footer>
+  <footer><div class="container">© 2026 · Central de Utilidades <span>Projeto Integrador · IF Sudeste MG</span></div></footer>
 </body>
 </html>
