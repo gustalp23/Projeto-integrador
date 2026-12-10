@@ -6,37 +6,47 @@
 **Professor:** Fábio Ferreira
 
 ## Objetivo
-Desenvolver uma página Web com ferramentas úteis para situações do cotidiano, aplicando os conteúdos estudados na disciplina.
+Aplicação Web com quatro ferramentas para situações cotidianas: calculadora de descontos, calculadora de parcelas sem juros, simulador de investimentos e divisor de despesas.
 
-## Etapas contempladas
+## Entregas contempladas
 
-### Etapa 1 - Fundamentos de JavaScript
-- Calculadora de descontos: preço original, percentual, economia e preço final.
-- Calculadora de parcelas: divisão do valor total em parcelas sem juros e validação da quantidade.
-- Simulador de investimentos: cálculo mês a mês com estrutura for, aplicando o rendimento antes do aporte mensal.
-- Divisor de despesas: recebimento de despesas com repetição do...while e divisão entre participantes.
-- Uso de variáveis, constantes, operadores, condicionais, funções, parâmetros, retornos e switch.
-- Esboço das quatro ferramentas em ESBOCO.md.
+### Entrega 1 - Fundamentos de JavaScript
+- Variáveis, constantes e operadores.
+- Condicionais e validação de dados.
+- Estruturas de repetição `for` e `do...while`.
+- Funções com parâmetros e retorno.
+- Quatro ferramentas e esboço de suas interfaces em `ESBOCO.md`.
 
-### Etapa 2 - Arrays, Objetos e Funções
-- As despesas são armazenadas em um array.
-- Cada despesa é representada por um objeto com as propriedades descricao e valor.
-- O usuário pode cadastrar várias despesas e encerrar a inclusão quando desejar.
-- O array é percorrido para calcular o total e montar o detalhamento.
-- O sistema calcula o valor que cada participante deverá pagar.
-- Os dados são validados antes de serem utilizados.
+### Entrega 2 - Arrays, Objetos e Funções
+- O Divisor de Despesas armazena os lançamentos em um array.
+- Cada despesa é um objeto com identificador, descrição e valor.
+- A coleção é percorrida para calcular o total e montar o detalhamento.
+- Funções reutilizáveis calculam totais e valores por participante.
+- Validação de descrição, valores e quantidade de pessoas.
+
+### Entrega 3 - DOM, Eventos e Formulários
+- Formulários HTML para as quatro ferramentas.
+- Seleção e manipulação de elementos pelo DOM.
+- Eventos `submit` e delegação de evento para remover despesas.
+- Resultados e mensagens apresentados diretamente na página, sem `prompt()` ou `alert()`.
+- Adição e remoção dinâmica de despesas, com atualização do total.
+- Interface responsiva com CSS e mensagens acessíveis via `aria-live`.
 
 ## Como executar
-1. Baixe ou clone este repositório.
-2. Abra o arquivo index.html em um navegador.
-3. Escolha uma das quatro ferramentas.
-4. Informe os dados nas janelas prompt() e consulte o resultado em alert().
+1. Clone ou baixe este repositório.
+2. Abra o arquivo `index.html` em um navegador atualizado.
+3. Utilize os formulários de cada cartão. Não é necessário instalar bibliotecas ou executar servidor.
 
-## Estrutura dos arquivos
-- index.html: estrutura e apresentação da página.
-- style.css: estilos da interface.
-- script.js: funções, validações e cálculos das ferramentas.
-- ESBOCO.md: esboço das interfaces das quatro ferramentas.
+## Arquivos
+- `index.html`: estrutura semântica, formulários e áreas de resultado.
+- `style.css`: identidade visual e responsividade.
+- `script.js`: cálculos, validações, arrays, objetos, eventos e manipulação do DOM.
+- `ESBOCO.md`: esboço das quatro ferramentas solicitado na primeira etapa.
 
-## Observação
-Esta versão atende às duas primeiras etapas do Projeto Integrador. A interação por formulários, DOM e eventos será desenvolvida na Etapa 3, conforme a sequência proposta na disciplina.
+## Regras dos cálculos
+- **Desconto:** economia = preço × percentual / 100; preço final = preço − economia.
+- **Parcelas:** valor total dividido pela quantidade, sem juros.
+- **Investimentos:** rendimento mensal aplicado ao saldo e aporte realizado ao final de cada mês, com taxa constante.
+- **Despesas:** soma dos valores cadastrados dividida igualmente pela quantidade de participantes.
+
+Projeto acadêmico desenvolvido em JavaScript puro, sem frameworks ou bibliotecas externas.
