@@ -13,6 +13,10 @@ function mostrarResultado(id, conteudo) {
   document.getElementById(id).innerHTML = conteudo;
 }
 
+function camposPreenchidos(formulario, nomes) {
+  return nomes.every((nome) => formulario.elements[nome].value.trim() !== "");
+}
+
 function validarNumero(valor, { minimo = 0, maximo = Infinity, inteiro = false } = {}) {
   return Number.isFinite(valor) && valor >= minimo && valor <= maximo &&
     (!inteiro || Number.isInteger(valor));
@@ -33,7 +37,7 @@ document.getElementById("form-desconto").addEventListener("submit", (evento) => 
   const formulario = evento.currentTarget;
   const preco = obterNumero(formulario, "preco");
   const percentual = obterNumero(formulario, "percentual");
-  if (!validarNumero(preco, { minimo: 0.01 }) || !validarNumero(percentual, { minimo: 0, maximo: 100 })) {
+  if (!camposPreenchidos(formulario, ["preco", "percentual"]) || !validarNumero(preco, { minimo: 0.01 }) || !validarNumero(percentual, { minimo: 0, maximo: 100 })) {
     mensagemErro("resultado-desconto", "Informe um preço maior que zero e um desconto entre 0% e 100%.");
     return;
   }
@@ -56,7 +60,7 @@ document.getElementById("form-parcelas").addEventListener("submit", (evento) => 
   const formulario = evento.currentTarget;
   const total = obterNumero(formulario, "total");
   const quantidade = obterNumero(formulario, "parcelas");
-  if (!validarNumero(total, { minimo: 0.01 }) || !validarNumero(quantidade, { minimo: 1, maximo: 1200, inteiro: true })) {
+  if (!camposPreenchidos(formulario, ["total", "parcelas"]) || !validarNumero(total, { minimo: 0.01 }) || !validarNumero(quantidade, { minimo: 1, maximo: 1200, inteiro: true })) {
     mensagemErro("resultado-parcelas", "Informe um valor total maior que zero e uma quantidade inteira de parcelas entre 1 e 1.200.");
     return;
   }
@@ -86,7 +90,7 @@ document.getElementById("form-investimentos").addEventListener("submit", (evento
   const aporte = obterNumero(formulario, "aporte");
   const taxa = obterNumero(formulario, "taxa");
   const meses = obterNumero(formulario, "meses");
-  if (!validarNumero(inicial, { minimo: 0 }) || !validarNumero(aporte, { minimo: 0 }) ||
+  if (!camposPreenchidos(formulario, ["inicial", "aporte", "taxa", "meses"]) || !validarNumero(inicial, { minimo: 0 }) || !validarNumero(aporte, { minimo: 0 }) ||
       !validarNumero(taxa, { minimo: 0, maximo: 100 }) ||
       !validarNumero(meses, { minimo: 1, maximo: 1200, inteiro: true })) {
     mensagemErro("resultado-investimentos", "Confira os valores: investimento e aporte não podem ser negativos, taxa deve estar entre 0% e 100% e período deve ser um número inteiro de 1 a 1.200 meses.");
